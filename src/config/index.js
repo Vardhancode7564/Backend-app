@@ -28,8 +28,7 @@ if (error) {
   throw new Error(`Environment config validation error: ${error.message}`);
 }
 
-// Export the structured config object
-module.exports = {
+const config = {
   env: envVars.NODE_ENV,
   port: envVars.PORT,
   db: {
@@ -44,3 +43,5 @@ module.exports = {
     refreshExpiration: envVars.JWT_REFRESH_EXPIRATION,
   },
 };
+
+module.exports = { config };
