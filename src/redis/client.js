@@ -8,7 +8,7 @@ const redisClient = createClient({
 });
 
 redisClient.on('error', (err) => logger.error('Redis Client Error:', err));
-redisClient.on('connect', () => logger.info('Successfully connected to Redis database'));
+redisClient.on('connect', () => logger.info('Successfully connected to Redis database ✅'));
 
 const connectRedis = async () => {
   try {
