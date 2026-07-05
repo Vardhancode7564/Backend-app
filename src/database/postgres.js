@@ -27,7 +27,7 @@ const initializeSchema = async (client) => {
     );
   `);
 
-  // 3. Create users table with UUID primary key
+  // 3. Create users table with UUID primary key and otp_attempts count
   await client.query(`
     CREATE TABLE IF NOT EXISTS users (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -35,12 +35,16 @@ const initializeSchema = async (client) => {
       password VARCHAR(255) NOT NULL,
       is_email_verified BOOLEAN DEFAULT FALSE,
       role_id INT REFERENCES roles(id) ON DELETE SET NULL,
-      otp VARCHAR(6) NULL,
+      otp VARCHAR(255) NULL,
       otp_expires_at TIMESTAMP NULL,
+      otp_attempts INT DEFAULT 0,
       created_at TIMESTAMP DEFAULT NOW(),
       updated_at TIMESTAMP DEFAULT NOW()
     );
   `);
+
+  // Ensure column exists for users who already ran the script earlier
+  await client.query('ALTER TABLE users ADD COLUMN IF NOT EXISTS otp_attempts INT DEFAULT 0;');
 
   // 4. Create refresh_tokens table referencing users(id) UUID
   await client.query(`
@@ -60,7 +64,7 @@ const initializeSchema = async (client) => {
     ON CONFLICT (name) DO NOTHING;
   `);
 
-  logger.info('PostgreSQL schema initialized and seeded successfully ✅');
+  logger.info('PostgreSQL schema initialized and seeded successfully');
 };
 
 const connectPostgres = async () => {
@@ -78,4 +82,4 @@ const connectPostgres = async () => {
   }
 };
 
-module.exports = { pool, connectPostgres };
+module.exports = { pool, connectPostgres }; 

@@ -1,5 +1,6 @@
 const express = require('express');
 const healthRoutes = require('./health.routes');
+const authRoutes = require('./auth.routes'); 
 
 const router = express.Router();
 
@@ -8,6 +9,10 @@ const routes = [
   {
     path: '/health',
     route: healthRoutes,
+  },
+  {
+    path: '/auth',
+    route: authRoutes,
   },
 ];
 
