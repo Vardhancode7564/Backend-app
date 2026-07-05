@@ -60,7 +60,7 @@ const initializeSchema = async (client) => {
     ON CONFLICT (name) DO NOTHING;
   `);
 
-  logger.info('PostgreSQL schema initialized and seeded successfully');
+  logger.info('PostgreSQL schema initialized and seeded successfully ✅');
 };
 
 const connectPostgres = async () => {
